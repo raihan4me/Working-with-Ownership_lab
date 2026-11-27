@@ -1,0 +1,26 @@
+=== SETUP & VERIFY ===
+getent passwd newuser -> newuser:x:1001:1001::/home/newuser:/bin/sh
+getent group newgroup -> newgroup:x:1002:
+
+=== TASK 1: ls -l & stat ===
+-rw-rw-r-- 1 ubuntu ubuntu 19 Jan 21 09:30 example.txt
+ubuntu:ubuntu example.txt
+
+=== TASK 2: chown & chown -R ===
+newuser:ubuntu example.txt
+newuser:newgroup example.txt
+newuser:newgroup project
+newuser:newgroup project/a.txt
+newuser:newgroup project/sub/b.txt
+
+=== TASK 3: chgrp ===
+-rw-rw-r-- 1 newuser newgroup 19 ... example.txt
+newuser:newgroup example.txt
+
+=== CASE STUDY: /srv/web-lab (setgid 2775) ===
+drwxrwsr-x 2 newuser newgroup 4096 ... /srv/web-lab
+newuser:newgroup /srv/web-lab/index.html
+newuser:newuser /tmp/no-setgid.txt
+
+=== CLEANUP VERIFY ===
+getent passwd newuser; getent group newgroup -> (empty output)
